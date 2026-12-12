@@ -8,6 +8,7 @@
       content="Christopher Wilson — minimal root landing page with a clear path to the full portfolio and resume."
     />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+    <link rel="stylesheet" href="/cookie/cookie.css" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
     <title>Christopher Wilson</title>
     <style>
@@ -22,6 +23,23 @@
         --cyan: #72e7ff;
         --pink: #ff5bbd;
         --violet: #8a6dff;
+
+        /* The cookie in the corner (cookie/): drawn in drasticstatic's maroon, lifted for this night ground
+           (my-template proposals-template/TONES.md), as a neon outline like the rest of the page. */
+        --cookie-dough: #1a1a2e;
+        --cookie-edge: #e07a8f;
+        --cookie-chip: #e07a8f;
+        --cookie-line: 1.7;
+        --cookie-plate: rgba(6, 8, 22, 0.55);
+        --cookie-bg: #0b1022;
+        --cookie-ink: #e6edf7;
+        --cookie-muted: #9fb0c8;
+        --cookie-rule: rgba(120, 138, 255, 0.24);
+        --cookie-accent: #e07a8f;
+        --cookie-on-accent: #060816;
+        --cookie-focus: #72e7ff;
+        --cookie-backdrop: rgba(2, 4, 12, 0.72);
+        --cookie-radius: 18px;
       }
 
       * { box-sizing: border-box; }
@@ -353,5 +371,7 @@
         setTimeout(tick, 800);
       </script>
     </main>
+    <script src="/cookie/remembers.js"></script>
+    <script src="/cookie/cookie.js"></script>
   </body>
 </html>
