@@ -1,0 +1,11 @@
+# Christopher Stephen Wilson (drasticstatic)
+
+> This is the root page of drasticstatic.github.io: a doorway, kept small on purpose. The facts for an agent are kept in one place, on the résumé site.
+
+## Read these
+
+- [The résumé site's llms.txt](https://drasticstatic.github.io/resume/llms.txt): start here; it lists the dossier, the portfolio and the homes on GitHub
+- [For your agent](https://drasticstatic.github.io/resume/pages/for-your-agent.html): what an agent may read, and what is asked of it
+- [GitHub profile](https://github.com/drasticstatic): the homes with their small icons, then three people's own sites with an unofficial home or preview beside each
+
+Each home speaks for itself; nothing here speaks for it.
