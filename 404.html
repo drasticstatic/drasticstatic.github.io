@@ -175,7 +175,7 @@
       <img class="brand" src="/favicon.svg" alt="drasticstatic" width="52" height="52" />
       <h1>404</h1>
       <br>
-      <a class="cta" href="https://drasticstatic.github.io/">Return to the Path ↗</a>
+      <a class="cta" data-path href="https://drasticstatic.github.io/">Return to the Path ↗</a>
       <br><br><br>
       <h1>Lost?</h1>
       <p class="subtitle">
@@ -261,7 +261,7 @@
         </cite>
       </blockquote><br>
 
-      <a class="cta" href="https://drasticstatic.github.io/">Return to the Path ↗</a>
+      <a class="cta" data-path href="https://drasticstatic.github.io/">Return to the Path ↗</a>
 
       <div class="sources">
         <br><br>Source:<br>
@@ -281,6 +281,26 @@
         document.getElementById("teach-view").style.display = "none";
         document.getElementById("redirect-view").style.display = "block";
         window.location.href = "https://drasticstatic.github.io/";
+      }
+
+      // "Return to the Path" leads back to the page the reader came from. The page says which one in ?teach&from=/its/path;
+      // only a path at this same address is followed, never another site.
+      const from = new URLSearchParams(window.location.search).get("from");
+      let path = null;
+      try { path = from && from.startsWith("/") ? new URL(from, window.location.origin) : null; } catch (e) { /* the root it is */ }
+      if (isTeach && path && path.origin === window.location.origin) {
+        document.querySelectorAll("a[data-path]").forEach((link) => {
+          link.href = path.href;
+          // straight from that page: the browser's own way back also keeps the place on it
+          link.addEventListener("click", (e) => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+            const before = document.referrer && new URL(document.referrer);
+            if (before && before.origin === path.origin && before.pathname === path.pathname && window.history.length > 1) {
+              e.preventDefault();
+              window.history.back();
+            }
+          });
+        });
       }
     </script>
     <script src="/cookie/remembers.js"></script>
