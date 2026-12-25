@@ -56,6 +56,7 @@ No trading or web3 build context needed here.
 | File | Purpose |
 |------|---------|
 | `index.html` | Main portfolio landing page |
+| `llms.txt` | A signpost for agents to `/resume/llms.txt`; the facts live there, not here |
 | `favicon.svg` / `apple-touch-icon.png` | Site icons |
 | `banner.svg` / `drasticstatic-rainbow.svg` | Visual assets |
 

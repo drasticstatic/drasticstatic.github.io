@@ -20,6 +20,7 @@
 1. <img src="assets/icons/door-open.svg" width="16" height="16" alt=""> **What this is.** The intentionally minimal root site of drasticstatic.github.io.
 2. <img src="assets/icons/users-round.svg" width="16" height="16" alt=""> **Who it is for.** Anyone who arrived at the root and is looking for Christopher's work.
 3. <img src="assets/icons/footprints.svg" width="16" height="16" alt=""> **Do this first.** Go on to [the fuller portfolio](https://drasticstatic.github.io/resume/).
+4. <img src="assets/icons/compass.svg" width="16" height="16" alt=""> **For agents.** Read [the résumé site's `llms.txt`](https://drasticstatic.github.io/resume/llms.txt); [`/llms.txt`](llms.txt) here is a signpost to it.
 
 ---
 
