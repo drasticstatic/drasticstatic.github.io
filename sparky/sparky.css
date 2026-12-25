@@ -1,0 +1,112 @@
+/* Sparky behind the big button, the row of small buttons, and the taste of power-user mode (sparky/taste.js). */
+
+.den { position: relative; display: inline-block; margin-top: 4rem; }
+.den .cta { margin-top: 0; z-index: 1; }
+
+.sparky {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  right: 14%;
+  width: 76px;
+  height: 76px;
+  margin: -38px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  transform: scale(0.45);
+  animation: sneak 13s 2.5s ease-in-out infinite;
+  -webkit-tap-highlight-color: transparent;
+}
+.sparky img { display: block; width: 100%; height: 100%; }
+/* a finger or a pointer over the button, or the keyboard on Sparky: Sparky comes out and stays */
+.den:hover .sparky,
+.sparky:focus-visible { animation: none; transform: translate(12px, -50px) rotate(9deg); transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1); }
+.sparky:focus-visible { outline: 3px solid #72e7ff; outline-offset: -4px; }
+
+/* one look over the edge, back down; then all the way out for a while, and home */
+@keyframes sneak {
+  0%, 100% { transform: scale(0.45); }
+  7%, 15% { transform: translate(0, -30px) rotate(-6deg) scale(0.8); }
+  20%, 32% { transform: scale(0.45); }
+  38% { transform: translate(6px, -54px) rotate(8deg); }
+  44% { transform: translate(12px, -50px) rotate(9deg); }
+  50% { transform: translate(8px, -56px) rotate(3deg); }
+  60% { transform: translate(12px, -50px) rotate(9deg); }
+  67%, 99% { transform: scale(0.45); }
+}
+
+.ways { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.7rem; margin-top: 1.4rem; }
+.way {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 1.1rem;
+  border: 1px solid rgba(114, 231, 255, 0.38);
+  border-radius: 999px;
+  color: #cfe9f7;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+.way:hover { background: rgba(114, 231, 255, 0.14); border-color: #72e7ff; color: #ffffff; }
+.way:focus-visible { outline: 2px solid #72e7ff; outline-offset: 3px; }
+
+/* ---------- the taste ---------- */
+
+.taste-field { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+html.taste main > section {
+  background: rgba(8, 7, 30, calc(0.72 - 0.16 * var(--lit, 0)));
+  backdrop-filter: blur(calc(18px - 15px * var(--lit, 0)));
+  -webkit-backdrop-filter: blur(calc(18px - 15px * var(--lit, 0)));
+}
+html.taste main > section p, html.taste main > section .note { color: color-mix(in srgb, #f2f0ff calc(var(--lit, 0) * 100%), #9fb0c8); }
+html.taste main { overflow-x: clip; }
+
+.taste-bar {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  z-index: 950;
+  display: flex;
+  align-items: center;
+  gap: 8px 16px;
+  width: max-content;
+  max-width: min(calc(100% - 24px), 46rem);
+  padding: 8px;
+  background: #0d0533;
+  border-radius: 28px;
+  box-shadow: 0 0 0 1px #7c5cff, 0 8px 40px rgba(5, 1, 25, 0.8);
+  transform: translateX(-50%);
+}
+.taste-bar p { margin: 0; padding-left: 14px; font-size: 1rem; line-height: 1.4; color: #ffffff; text-align: left; }
+.taste-bar :is(a, button) {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 20px;
+  font: inherit;
+  font-weight: 600;
+  color: #0b0430;
+  background: #ffe14d;
+  border: 0;
+  border-radius: 999px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.taste-bar a:not([hidden]) + button { color: #ffffff; background: #2f1b80; }
+.taste-bar a[hidden] { display: none; }
+.taste-bar :is(a, button):focus-visible { outline: 3px solid #72e7ff; outline-offset: 3px; }
+
+@media (max-width: 640px) {
+  .den { display: block; }
+  .taste-bar { flex-wrap: wrap; justify-content: center; bottom: 76px; } /* above the cookie in the corner */
+  .taste-bar p { flex-basis: 100%; padding: 4px 10px 0; text-align: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sparky, .den:hover .sparky, .sparky:focus-visible { animation: none; transition: none; transform: translate(0, -34px) scale(0.85); }
+}
