@@ -9,6 +9,7 @@
     />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
     <link rel="stylesheet" href="/cookie/cookie.css" />
+    <link rel="stylesheet" href="/sparky/sparky.css" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
     <link rel="manifest" href="/manifest.webmanifest"/>
     <!-- For agents: the plain-text way in. /llms.txt here is a short signpost to the résumé site's own file. -->
@@ -341,13 +342,17 @@
         <div class="typing-line" id="typer">&nbsp;<span class="cursor"></span></div>
         <p>precision engineering · sacred systems · code that matters</p><br/><br/>
         <div class="note"><br/><em>root site is intentionally minimal by design — the full experience is live at <strong>~/resume/</strong></em></div>
-        <a class="cta" href="https://drasticstatic.github.io/resume/">✨ Enter HERE to Discover More ↗</a>
+        <div class="den">
+          <a class="cta" href="https://drasticstatic.github.io/resume/">✨ Enter HERE to Discover More ↗</a>
+          <button class="sparky" type="button" aria-label="Sparky: a taste of power-user mode, under a minute, with a lot of motion"><img src="/sparky/sparky.svg" width="76" height="76" alt="" /></button>
+        </div>
         <br/><br/><br/><br/><br/><br/><large style="font-size: 30px;">🧑🏽‍💻</large>
-        <br/><a href="https://github.com/drasticstatic"><small>return to GitHub profile ↗</small></a>
-        <br/><a href="https://drasticstatic.github.io/resume/llms.txt"><small>for agents: llms.txt ↗</small></a>
+        <nav class="ways" aria-label="More ways to go">
+          <a class="way" href="https://github.com/drasticstatic">return to GitHub profile ↗</a>
+          <a class="way" href="https://drasticstatic.github.io/resume/llms.txt">for agents: llms.txt ↗</a>
+          <a class="way" href="/404?teach">lost?</a>
+        </nav>
       </section>
-
-      <a href="/404?teach" style="opacity:0.4;font-size:0.7rem;color:var(--muted);text-decoration:none;transition:opacity 0.3s ease;margin-top:0.5rem;" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='0.4'">Lost?</a>
 
       <script>
         const lines = [
@@ -375,6 +380,7 @@
         setTimeout(tick, 800);
       </script>
     </main>
+    <script src="/sparky/taste.js"></script>
     <script src="/cookie/remembers.js"></script>
     <script src="/cookie/cookie.js"></script>
   </body>

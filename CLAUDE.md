@@ -58,6 +58,8 @@ No trading or web3 build context needed here.
 | `index.html` | Main portfolio landing page |
 | `llms.txt` | A signpost for agents to `/resume/llms.txt`; the facts live there, not here |
 | `favicon.svg` / `apple-touch-icon.png` | Site icons |
+| `sparky/` | Sparky behind the big button, the small buttons' styles, and the taste of power-user mode. After a change: `scripts/check-taste.mjs` |
+| `404.html` | The teaching page at `/404?teach`. `&from=/a/path` at this address sets where "Return to the Path" leads |
 | `banner.svg` / `drasticstatic-rainbow.svg` | Visual assets |
 
 ---
