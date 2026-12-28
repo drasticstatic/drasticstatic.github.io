@@ -69,6 +69,14 @@ const CLEAN = '||0||0';
     await page.mouse.click(s.x + s.width / 2, s.y + 16);
     say(await page.evaluate(() => window.taste.at !== null), 'a click on Sparky begins it');
     await page.evaluate(() => { window.taste.at = 20; });
+    const sway = () => page.evaluate(() => document.querySelector('main > section').style.translate);
+    await page.waitForTimeout(3500);
+    const lay = await sway();
+    await page.waitForTimeout(700);
+    say(await sway() !== lay && !/^0px( 0px)?$/.test(lay), `the panel sways while the pointer lies where it caught Sparky (${lay})`);
+    for (let i = 0; i < 40; i++) { await page.mouse.move(640 + (i % 2), 450); await page.waitForTimeout(80); }
+    const aim = (await sway()).split(' ').map(parseFloat);
+    say(Math.hypot(...aim) < 1, `it comes to rest while the pointer moves in it (${aim})`);
     await page.mouse.move(5, 5);
     await page.waitForTimeout(1200);
     say(await page.evaluate(() => document.querySelector('.taste-bar button').getBoundingClientRect().bottom <= innerHeight && document.documentElement.scrollWidth <= innerWidth), 'at the height the way out is in sight, and nothing runs off sideways');

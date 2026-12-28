@@ -28,7 +28,7 @@
 
 **the fuller PORTFOLIO experience** is live at [~/resume/](https://drasticstatic.github.io/resume/)
 
-Something small hides behind the big button there. Whoever catches it gets a taste of the portfolio's power-user mode, under a minute long (`sparky/`). It never starts by itself, cannot flash, keeps nothing on the device, and is one still picture on a phone or where less motion is asked for. `scripts/check-taste.mjs` measures it, and the way back from [`/404?teach`](https://drasticstatic.github.io/404?teach).
+Something small hides behind the big button there. A quiet line under the card says to look for it. Whoever catches it gets a taste of the portfolio's power-user mode, under a minute long (`sparky/`). It never starts by itself, cannot flash, keeps nothing on the device, and is one still picture on a phone or where less motion is asked for. `scripts/check-taste.mjs` measures it, and the way back from [`/404?teach`](https://drasticstatic.github.io/404?teach).
 
 ## <img src="assets/icons/git-pull-request.svg" width="24" height="24" alt=""> Suggest a change
 
