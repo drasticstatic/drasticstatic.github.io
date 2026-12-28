@@ -54,15 +54,22 @@
 .way:hover { background: rgba(114, 231, 255, 0.14); border-color: #72e7ff; color: #ffffff; }
 .way:focus-visible { outline: 2px solid #72e7ff; outline-offset: 3px; }
 
+/* the hint under the card */
+main { align-content: center; }
+.hint { max-width: none; margin: 1.1rem auto 0; font-size: 0.95rem; line-height: 1.5; text-align: center; color: #9fb0c8; }
+
 /* ---------- the taste ---------- */
 
 .taste-field { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
 html.taste main > section {
   background: rgba(8, 7, 30, calc(0.72 - 0.16 * var(--lit, 0)));
-  backdrop-filter: blur(calc(18px - 15px * var(--lit, 0)));
-  -webkit-backdrop-filter: blur(calc(18px - 15px * var(--lit, 0)));
+  /* The plain page blurs what is behind the panel. Behind it stands a smooth ground, so nothing is seen to change when that
+     goes; and a blur worked out again over a moving picture, every frame, on a large screen, is what made this heavy. */
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  will-change: transform;
 }
-html.taste main > section p, html.taste main > section .note { color: color-mix(in srgb, #f2f0ff calc(var(--lit, 0) * 100%), #9fb0c8); }
+html.taste main > section p, html.taste main > section .note, html.taste .hint { color: color-mix(in srgb, #f2f0ff calc(var(--lit, 0) * 100%), #9fb0c8); }
 html.taste main { overflow-x: clip; }
 
 .taste-bar {

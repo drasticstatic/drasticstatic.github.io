@@ -5,7 +5,7 @@
 // It never starts by itself and keeps nothing on the device. Escape, or the button that stays in sight, ends it at once.
 // The figure cannot flash: every pixel is held under a relative luminance of 0.1, and a flash (WCAG 2.3.1) needs a change
 // of 0.1. Where less motion is asked for, on a phone, with data-saver or a small memory, it is one still picture, and says so.
-// Frames that stay slow end it. scripts/check-taste.mjs measures it.
+// Slow frames get fewer pixels, and frames that stay slow end it. scripts/check-taste.mjs measures it.
 (function () {
     const LENGTH = 45; // seconds
     const root = document.documentElement;
@@ -126,12 +126,14 @@
         gl.viewport(0, 0, canvas.width, canvas.height);
     }
 
-    let time = 40, travel = 0.44, arc = 0, on = false, frame = 0, last = 0, clock = 0, slow = 0;
+    let time = 40, travel = 0.44, arc = 0, on = false, frame = 0, last = 0, clock = 0, count = 0, spent = 0, lit = -1;
     let force = strengths(0);
     const panel = document.querySelector('main > section');
-    let calm = 1, over = false;
-    panel.addEventListener('pointerenter', () => { over = true; });
-    panel.addEventListener('pointerleave', () => { over = false; });
+    // The panel rests while someone is aiming at something in it: for as long as the pointer moves there, and a second more.
+    // A pointer that only lies there does not hold it: Sparky is in the panel, so after the catch it always lies there.
+    let calm = 1, aimed = -1e4;
+    panel.addEventListener('pointermove', () => { aimed = performance.now(); });
+    panel.addEventListener('pointerleave', () => { aimed = -1e4; });
 
     function draw() {
         gl.uniform2f(at.size, canvas.width, canvas.height);
@@ -144,11 +146,13 @@
         gl.uniform4f(at.tones, 2, 5, 3, 7);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
         canvas.style.opacity = force.lit.toFixed(4);
-        root.style.setProperty('--lit', force.lit.toFixed(3));
+        // this one has the whole page's styles worked out again, so only when it has changed by a hundredth
+        const next = Math.round(force.lit * 100) / 100;
+        if (next !== lit) { lit = next; root.style.setProperty('--lit', lit); }
     }
     function sway(dt) {
         clock += dt;
-        const quiet = over || panel.contains(document.activeElement); // what is pointed at, or has the keyboard in it, comes to rest
+        const quiet = performance.now() - aimed < 1000 || panel.contains(document.activeElement); // what is aimed at, or has the keyboard in it, comes to rest
         calm += ((quiet ? 0 : 1) - calm) * (1 - Math.exp(-dt / 0.6));
         const w = force.wild * calm, b = force.lit * calm;
         panel.style.scale = (1 + 0.014 * b * Math.sin(clock * 0.7)).toFixed(4);
@@ -160,19 +164,24 @@
         const gap = now - last;
         if (gap < 21) return;
         last = now;
-        slow = gap > 60 ? slow + 1 : 0;
-        if (slow > 20 && scale > 0.3) { scale = 0.3; slow = 0; fit(); }
-        else if (slow > 40) { leave('Frames came slowly here, so it stopped. The résumé site has a version that holds still.'); return; }
+        // the pace is judged over twenty drawings; a single long pause is not held against the device
+        spent += Math.min(gap, 250);
+        if (++count === 20) {
+            const pace = spent / count;
+            count = spent = 0;
+            if (pace > 45 && scale > 0.3) { scale = scale > 0.42 ? 0.42 : 0.3; fit(); }
+            else if (pace > 60) { leave('Frames came slowly here, so it stopped. The résumé site has a version that holds still.'); return; }
+        }
         arc += Math.min(gap, 1000) / 1000;
         if (arc >= LENGTH) { leave('That was a taste. The whole of it is on the résumé site, behind the name.', true); return; }
-        const dt = Math.min(gap, 50) / 1000;
+        const dt = Math.min(gap, 100) / 1000; // on a busy computer it keeps its pace, in fewer pictures
         force = strengths(arc);
-        time += dt * (0.6 + 1.6 * force.wild);
-        travel += dt * 0.011 * (0.6 + 2.8 * force.wild);
+        time += dt * (1 + 1.8 * force.wild);
+        travel += dt * 0.011 * (1.2 + 3 * force.wild);
         draw();
         sway(dt);
     }
-    const start = () => { if (on && !frame && !document.hidden && !still.matches && !small) { last = performance.now(); frame = requestAnimationFrame(tick); } };
+    const start = () => { if (on && !frame && !document.hidden && !still.matches && !small) { last = performance.now(); count = spent = 0; frame = requestAnimationFrame(tick); } };
     const stop = () => { cancelAnimationFrame(frame); frame = 0; };
 
     /* ---------- the bar: the way out, and at the end the way on ---------- */
@@ -205,6 +214,9 @@
         if (!gl) { say('This browser cannot draw the moving figure. The résumé site has a still version.', true); return; }
         on = true;
         arc = 0;
+        lit = -1;
+        calm = 1;
+        aimed = -1e4;
         const held = still.matches || small;
         force = held ? { lit: 1, fold: 1, wild: 0 } : strengths(0);
         document.body.prepend(canvas);
